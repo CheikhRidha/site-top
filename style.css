@@ -125,8 +125,8 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .work-gallery { margin-top: 2.5rem; }
 .work-gallery h3 { margin-bottom: .9rem; }
 .work-gallery-grid { display: grid; gap: 1rem; }
-.work-gallery figure { display: grid; grid-template-rows: 1fr auto; overflow: hidden; border-radius: var(--radius); background: var(--tint); }
-.work-gallery img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.work-gallery figure { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--tint); }
+.work-gallery img { width: 100%; height: 100%; object-fit: cover; }
 .partners { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 2rem; }
 .partners h3 { font-size: min(1.85rem, 4.1cqi); }
 .partners ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
@@ -153,12 +153,13 @@ address a { overflow-wrap: anywhere; }
 @media (min-width: 38rem) {
   .shell { width: min(100% - 3rem, 75rem); }
   .cards, .form-row, .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid, .work-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 48rem) {
   .header { position: sticky; top: 0; z-index: 5; }
   .header nav { width: auto; gap: 1.35rem; }
-  .work-gallery-grid { grid-template-columns: 1.35fr 1fr 1fr; }
+  .work-gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .work-gallery figure:first-child { grid-column: span 2; aspect-ratio: auto; }
   .about-grid { grid-template-columns: 1.2fr 1fr; }
   .project-layout { grid-template-columns: 1fr 1.4fr; }
   .contact-grid { grid-template-columns: 1fr 1.2fr; }
