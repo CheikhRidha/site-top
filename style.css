@@ -35,7 +35,7 @@ section[id] { scroll-margin-top: 5.5rem; }
 .section-tint { background: var(--tint); }
 .section-heading { max-width: 48rem; margin-bottom: clamp(1.8rem, 4vw, 2.8rem); }
 /* Les titres prennent la largeur de leur colonne, même en grille. */
-:is(.hero .shell, .about-copy, .contact-grid > div, .section-heading, .products, .partners) { container-type: inline-size; }
+:is(.hero .shell, .about-heading, .contact-grid > div, .section-heading, .products, .partners) { container-type: inline-size; }
 main :is(h2, #logiciels, #partners-title, .work-gallery h3) { white-space: nowrap; }
 main h2 { font-size: min(3.15rem, 5.5cqi); }
 .eyebrow { color: var(--blue); text-transform: uppercase; letter-spacing: .12em; font-size: .875rem; font-weight: 800; margin-bottom: .7rem; }
@@ -90,9 +90,17 @@ main h2 { font-size: min(3.15rem, 5.5cqi); }
 .project-photo img { width: 100%; object-fit: cover; }
 figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 
-.shell.about-copy { max-width: 48rem; }
-.about-copy > p:not(.eyebrow) { max-width: 62ch; margin-top: 1rem; color: var(--muted); line-height: 1.75; }
-.about-copy > .about-lead:not(.eyebrow) { max-width: 51ch; margin: 1.25rem 0 1.45rem; font-size: clamp(1.075rem, 2.2vw, 1.4rem); line-height: 1.5; font-weight: 700; color: var(--navy); }
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
+  align-items: start;
+}
+.about-heading .eyebrow { margin-bottom: .6rem; }
+.about-heading h2 { color: var(--navy); font-size: min(3.25rem, 9cqi); }
+.about-copy { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.about-copy p { max-width: 61ch; color: var(--muted); line-height: 1.75; }
+.about-copy .about-lead { max-width: 46ch; font-size: clamp(1.12rem, 2.15vw, 1.45rem); line-height: 1.5; font-weight: 700; color: var(--navy); }
 
 .cards { display: grid; gap: 1rem; }
 .card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -164,6 +172,8 @@ address a { overflow-wrap: anywhere; }
 @media (min-width: 48rem) {
   .header { position: sticky; top: 0; z-index: 5; }
   .header nav { width: auto; gap: 1.35rem; }
+  .about-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(2rem, 4vw, 3.75rem); }
+  .about-copy { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 clamp(1.5rem, 3vw, 2.75rem); }
   .work-gallery-track:not(.swiper-initialized) .swiper-wrapper { grid-auto-columns: calc((100% - 1.75rem) / 3); }
   .project-layout { grid-template-columns: 1fr 1.4fr; }
   .contact-grid { grid-template-columns: 1fr 1.2fr; }
