@@ -90,20 +90,14 @@ main h2 { font-size: min(3.15rem, 5.5cqi); }
 .project-photo img { width: 100%; object-fit: cover; }
 figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 
-.about-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.4rem, 4vw, 2rem);
-  align-items: start;
-}
+.about-header { display: grid; gap: 1.15rem; align-items: start; }
 .about-heading .eyebrow { margin-bottom: .8rem; }
 .about-heading h2 { color: var(--navy); font-size: min(3.25rem, 9cqi); line-height: 1.18; white-space: normal; }
-.about-copy { padding-top: 1.35rem; border-top: 1px solid var(--line); }
 .about-lead { max-width: 51ch; font-size: clamp(1.12rem, 2.15vw, 1.45rem); line-height: 1.5; font-weight: 700; color: var(--navy); }
-.about-facts { margin-block: clamp(1.35rem, 3vw, 2rem) .85rem; border-bottom: 1px solid var(--line); }
+.about-facts { margin-block: clamp(1.5rem, 4vw, 2.75rem) .85rem; border-bottom: 1px solid var(--line); }
 .about-facts > div { display: grid; gap: .35rem 1.25rem; align-items: start; padding-block: 1rem; border-top: 1px solid var(--line); }
 .about-facts dt { color: var(--navy); font-weight: 800; line-height: 1.55; }
-.about-facts dd { max-width: 55ch; color: var(--muted); line-height: 1.65; }
+.about-facts dd { max-width: 68ch; color: var(--muted); line-height: 1.65; }
 .about-facts time { color: var(--navy); font-weight: 800; }
 .about-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 800; }
 .about-link:hover { text-decoration-thickness: 2px; }
@@ -178,9 +172,11 @@ address a { overflow-wrap: anywhere; }
 @media (min-width: 48rem) {
   .header { position: sticky; top: 0; z-index: 5; }
   .header nav { width: auto; gap: 1.35rem; }
-  .about-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(2rem, 4vw, 3.75rem); }
-  .about-copy { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 clamp(1.5rem, 3vw, 2.75rem); }
-  .about-facts > div { grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.6fr); }
+  .about-header, .about-facts > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .about-header { align-items: end; }
   .work-gallery-track:not(.swiper-initialized) .swiper-wrapper { grid-auto-columns: calc((100% - 1.75rem) / 3); }
   .project-layout { grid-template-columns: 1fr 1.4fr; }
   .contact-grid { grid-template-columns: 1fr 1.2fr; }
