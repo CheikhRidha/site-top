@@ -138,6 +138,8 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .filters button:hover { border-color: var(--blue); }
 .filters [aria-pressed="true"] { background: var(--blue); color: var(--white); border-color: var(--blue); }
 .project-photo { background: var(--tint); }
+.project-chronology { min-width: 0; }
+.project-more { margin: 1.2rem 0 0 1.5rem; }
 .project-timeline { --timeline-inset: 1.5rem; position: relative; display: grid; gap: 1.6rem; list-style: none; margin: 0; padding: 0 0 0 var(--timeline-inset); }
 .project-timeline::before { content: ""; position: absolute; inset: .85rem auto .8rem .33rem; width: 2px; background: var(--line); }
 .timeline-year { position: relative; min-width: 0; }

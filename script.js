@@ -53,30 +53,31 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   });
 }
 
-// Le filtre annonce le nombre de résultats aux lecteurs d’écran.
+// Le filtre « Toutes » affiche les réalisations par groupes de deux.
 const filters = document.querySelector('.filters');
 const projects = document.querySelectorAll('[data-category]');
 const projectYears = document.querySelectorAll('.timeline-year');
 const projectStatus = document.querySelector('#project-status');
+const moreProjects = document.querySelector('.project-more');
+const projectPageSize = 2;
+let activeProjectFilter = 'all';
+let projectLimit = projectPageSize;
 
-function selectProjectFilter(selected) {
-  if (selected.getAttribute('aria-pressed') === 'true') return;
-
-  const category = selected.dataset.filter;
-  filters.querySelectorAll('[data-filter]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button === selected));
-  });
-
+function renderProjects(animateFrom = Infinity) {
+  const showAll = activeProjectFilter === 'all';
+  const limit = showAll ? projectLimit : Infinity;
   let visible = 0;
+
   for (const project of projects) {
-    project.hidden = category !== 'all' && !project.dataset.category.split(' ').includes(category);
+    const matches = showAll || project.dataset.category.split(' ').includes(activeProjectFilter);
+    project.hidden = !matches || visible >= limit;
     if (project.hidden) continue;
 
-    if (!reducedMotion.matches && typeof project.animate === 'function') {
+    if (visible >= animateFrom && !reducedMotion.matches && typeof project.animate === 'function') {
       project.getAnimations().forEach((animation) => animation.cancel());
       project.animate(
         [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 280, delay: visible * 35, easing: 'cubic-bezier(.2, .65, .3, 1)', fill: 'backwards' },
+        { duration: 280, delay: (visible - animateFrom) * 35, easing: 'cubic-bezier(.2, .65, .3, 1)', fill: 'backwards' },
       );
     }
     visible++;
@@ -84,13 +85,35 @@ function selectProjectFilter(selected) {
   for (const year of projectYears) {
     year.hidden = !year.querySelector('article:not([hidden])');
   }
-  projectStatus.textContent = visible === 1 ? '1 réalisation affichée.' : `${visible} réalisations affichées.`;
+
+  const hasMore = showAll && visible < projects.length;
+  moreProjects.hidden = !hasMore;
+  if (hasMore) projectStatus.textContent = `${visible} réalisations sur ${projects.length} affichées.`;
+  else projectStatus.textContent = visible === 1 ? '1 réalisation affichée.' : `${visible} réalisations affichées.`;
 }
 
 filters.hidden = false;
+renderProjects();
 filters.addEventListener('click', (event) => {
   const selected = event.target.closest('[data-filter]');
-  if (selected) selectProjectFilter(selected);
+  if (!selected || selected.dataset.filter === activeProjectFilter) return;
+
+  activeProjectFilter = selected.dataset.filter;
+  projectLimit = projectPageSize;
+  filters.querySelectorAll('[data-filter]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button === selected));
+  });
+  renderProjects(0);
+});
+moreProjects.addEventListener('click', () => {
+  const firstNewProject = projects[projectLimit];
+  if (!firstNewProject || activeProjectFilter !== 'all') return;
+  const previousLimit = projectLimit;
+  projectLimit += projectPageSize;
+  renderProjects(previousLimit);
+  const heading = firstNewProject.querySelector('h4');
+  heading.setAttribute('tabindex', '-1');
+  heading.focus();
 });
 
 // Les logos de la brochure servent de secours si une source externe ne répond pas.
