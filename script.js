@@ -57,14 +57,11 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 const filters = document.querySelector('.filters');
 const projects = document.querySelectorAll('[data-category]');
 const projectStatus = document.querySelector('#project-status');
-const telecomDetails = document.querySelector('#telecommunications');
-const networkFilter = filters.querySelector('[data-filter="reseaux"]');
 
 function selectProjectFilter(selected) {
   if (selected.getAttribute('aria-pressed') === 'true') return;
 
   const category = selected.dataset.filter;
-  telecomDetails.hidden = category !== 'reseaux';
   filters.querySelectorAll('[data-filter]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button === selected));
   });
@@ -86,19 +83,11 @@ function selectProjectFilter(selected) {
   projectStatus.textContent = visible === 1 ? '1 réalisation affichée.' : `${visible} réalisations affichées.`;
 }
 
-function openNetworksFromHash() {
-  if (window.location.hash === '#telecommunications') selectProjectFilter(networkFilter);
-}
-
 filters.hidden = false;
-telecomDetails.hidden = true;
 filters.addEventListener('click', (event) => {
   const selected = event.target.closest('[data-filter]');
   if (selected) selectProjectFilter(selected);
 });
-document.querySelector('.telecom-link').addEventListener('click', () => selectProjectFilter(networkFilter));
-window.addEventListener('hashchange', openNetworksFromHash);
-openNetworksFromHash();
 
 // Les logos de la brochure servent de secours si une source externe ne répond pas.
 document.querySelectorAll('.partners img[data-logo-fallback]').forEach((logo) => {

@@ -123,17 +123,6 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .card-media img[src$="FiberOpticCable.jpg"] { object-fit: contain; background: var(--white); }
 .card-body { padding: 1.35rem; }
 .card p, .project-list article > p:last-child { margin-top: .6rem; color: var(--muted); line-height: 1.75; }
-.telecom-link { display: inline-block; margin-top: .7rem; color: var(--blue); font-weight: 800; }
-.telecom-details { margin-block: clamp(1.75rem, 3vw, 3rem); }
-.telecom-details > h3 { margin-bottom: .9rem; font-size: clamp(1.3rem, 2.8vw, 1.85rem); }
-.telecom-services { display: grid; gap: .55rem; }
-.telecom-service { border: 1px solid var(--line); border-radius: .75rem; background: var(--white); }
-.telecom-service summary { display: list-item; min-height: 44px; padding: .8rem 1rem; color: var(--navy); font-weight: 800; cursor: pointer; }
-.telecom-service summary::marker { color: var(--blue); }
-.telecom-service-content { display: grid; gap: 1rem; align-items: center; padding: .15rem 1rem 1rem; }
-.telecom-service-content p { max-width: 68ch; color: var(--muted); }
-.telecom-service-content img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .5rem; }
-.telecom-service-content img[src$="FiberOpticCable.jpg"] { object-fit: contain; }
 .products { margin-top: 1rem; padding: clamp(1.3rem, 4vw, 2rem); border-radius: var(--radius); background: var(--navy); color: var(--white); }
 .products .eyebrow { font-size: min(.875rem, 3.25cqi); letter-spacing: .075em; }
 .product-grid { display: grid; gap: .85rem; margin-top: 1rem; }
@@ -192,7 +181,6 @@ address a { overflow-wrap: anywhere; }
   .shell { width: min(100% - 3rem, 75rem); }
   .cards, .form-row, .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .telecom-service-content { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; }
   .work-gallery-track:not(.swiper-initialized) .swiper-wrapper { grid-auto-columns: calc((100% - .875rem) / 2); }
 }
 @media (min-width: 48rem) {
