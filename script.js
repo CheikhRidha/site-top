@@ -84,6 +84,17 @@ filters.addEventListener('click', (event) => {
   projectStatus.textContent = visible === 1 ? '1 réalisation affichée.' : `${visible} réalisations affichées.`;
 });
 
+// Les logos de la brochure servent de secours si une source externe ne répond pas.
+document.querySelectorAll('.partners img[data-logo-fallback]').forEach((logo) => {
+  function useLocalLogo() {
+    logo.src = logo.dataset.logoFallback;
+    logo.removeAttribute('data-logo-fallback');
+  }
+
+  if (logo.complete && logo.naturalWidth === 0) useLocalLogo();
+  else logo.addEventListener('error', useLocalLogo, { once: true });
+});
+
 // Swiper enchaîne les photos en boucle et laisse le visiteur glisser au doigt.
 const galleryTrack = document.querySelector('#terrain-photos');
 
