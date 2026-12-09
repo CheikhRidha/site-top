@@ -35,7 +35,7 @@ section[id] { scroll-margin-top: 5.5rem; }
 .section-tint { background: var(--tint); }
 .section-heading { max-width: 48rem; margin-bottom: clamp(1.8rem, 4vw, 2.8rem); }
 /* Les titres prennent la largeur de leur colonne, même en grille. */
-:is(.hero .shell, .about-intro, .contact-grid > div, .section-heading, .products, .partners) { container-type: inline-size; }
+:is(.hero .shell, .about-grid > div, .contact-grid > div, .section-heading, .products, .partners) { container-type: inline-size; }
 main :is(h2, #logiciels, #partners-title, .work-gallery h3) { white-space: nowrap; }
 main h2 { font-size: min(3.15rem, 5.5cqi); }
 .eyebrow { color: var(--blue); text-transform: uppercase; letter-spacing: .12em; font-size: .875rem; font-weight: 800; margin-bottom: .7rem; }
@@ -90,28 +90,12 @@ main h2 { font-size: min(3.15rem, 5.5cqi); }
 .project-photo img { width: 100%; object-fit: cover; }
 figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 
-.about-grid {
-  gap: 0;
-  overflow: hidden;
-  align-items: stretch;
-  border-radius: 1.35rem;
-  background: var(--navy);
-  color: var(--white);
-}
-.about-intro { padding: clamp(1.25rem, 4.7vw, 4rem); }
-.about-intro .eyebrow { color: var(--sky); }
-.about-intro h2 { font-size: min(3.5rem, 10cqi); }
-.about-intro > p:not(.eyebrow) { max-width: 48ch; margin-top: 1rem; color: #d8e8f8; }
-.about-intro > .about-lead:not(.eyebrow) { font-size: clamp(1.05rem, 2.1vw, 1.35rem); line-height: 1.5; color: var(--white); font-weight: 700; }
-.about-visual { position: relative; min-height: clamp(15rem, 33vw, 25rem); }
-.about-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.about-stat { position: absolute; inset: auto .85rem .85rem; display: flex; align-items: center; gap: .85rem; max-width: 23rem; padding: .75rem 1rem; border-radius: .7rem; background: var(--navy); color: var(--white); }
-.about-stat strong { color: var(--sky); font: 800 clamp(1.8rem, 4vw, 2.5rem)/1 var(--font-heading); }
-.about-stat span { font-size: .875rem; line-height: 1.4; }
-.about-expertise { display: grid; margin-top: clamp(1.15rem, 3vw, 2.3rem); }
-.about-expertise article { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-.about-expertise h3 { color: var(--navy); }
-.about-expertise p { margin-top: .45rem; color: var(--muted); }
+.about-grid > div > p:not(.eyebrow) { max-width: 64ch; margin-top: 1rem; color: var(--muted); }
+.stats { display: grid; gap: .65rem; }
+.stats > div { display: flex; flex-direction: column-reverse; padding: .75rem 1rem; background: var(--tint); border-left: 4px solid var(--blue); border-radius: .25rem .65rem .65rem .25rem; }
+.stats dt { color: var(--muted); }
+.stats dd { font-size: 1.9rem; line-height: 1.2; font-weight: 800; }
+.stats small { font-size: .95rem; }
 
 .cards { display: grid; gap: 1rem; }
 .card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -184,9 +168,7 @@ address a { overflow-wrap: anywhere; }
   .header { position: sticky; top: 0; z-index: 5; }
   .header nav { width: auto; gap: 1.35rem; }
   .work-gallery-track:not(.swiper-initialized) .swiper-wrapper { grid-auto-columns: calc((100% - 1.75rem) / 3); }
-  .about-grid { grid-template-columns: 1fr 1.1fr; }
-  .about-expertise { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.7rem; }
-  .about-expertise article { border-bottom: 0; border-top: 1px solid var(--line); }
+  .about-grid { grid-template-columns: 1.2fr 1fr; }
   .project-layout { grid-template-columns: 1fr 1.4fr; }
   .contact-grid { grid-template-columns: 1fr 1.2fr; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -202,8 +184,8 @@ address a { overflow-wrap: anywhere; }
   .reveal-pending { opacity: 0; transform: translateY(18px); }
   [data-reveal] { transition: opacity .55s var(--ease-out), transform .55s var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
   [data-reveal]:focus-within { opacity: 1; transform: none; transition-delay: 0ms; }
-  :is(.cards, .about-expertise, .partners ul) > :nth-child(3n + 2) { --reveal-delay: 70ms; }
-  :is(.cards, .about-expertise, .partners ul) > :nth-child(3n) { --reveal-delay: 140ms; }
+  :is(.cards, .partners ul) > :nth-child(3n + 2) { --reveal-delay: 70ms; }
+  :is(.cards, .partners ul) > :nth-child(3n) { --reveal-delay: 140ms; }
 
   /* Sur le premier ecran, les elements entrent dans leur ordre de lecture. */
   .hero > .shell { position: relative; z-index: 1; }
