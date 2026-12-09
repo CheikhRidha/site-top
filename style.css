@@ -62,7 +62,8 @@ section[id] { scroll-margin-top: 5.5rem; }
 .hero-backdrop, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-backdrop { z-index: -2; object-fit: cover; object-position: center 42%; }
 .hero::after { content: ""; z-index: -1; background: linear-gradient(90deg, #08172d, rgb(8 23 45 / .92) 30%, rgb(8 23 45 / .74) 62%, rgb(8 23 45 / .24)); }
-.hero h1 { max-width: 13ch; text-wrap: balance; }
+.hero h1 { font-size: clamp(1.25rem, 7.2vw, 4.85rem); max-width: 21ch; text-wrap: balance; }
+.hero h1 span { display: block; white-space: nowrap; }
 .hero .button:not(.button-outline) { background: #dceaff; color: var(--navy); }
 .hero .button:not(.button-outline):hover { background: #b9d7ff; }
 .hero .eyebrow, .contact .eyebrow, .products .eyebrow { color: var(--sky); }
