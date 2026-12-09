@@ -1,9 +1,10 @@
-﻿'use strict';
+'use strict';
 
 // Les liens d’ancrage restent natifs. Le CSS gère le défilement et le mouvement réduit.
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 const mobile = window.matchMedia('(width < 48rem)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -37,7 +38,7 @@ document.querySelector('.header').addEventListener('keydown', (event) => {
 });
 
 // Une animation par bloc, déclenchée à son entrée dans la fenêtre.
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -60,7 +61,7 @@ const projectStatus = document.querySelector('#project-status');
 filters.hidden = false;
 filters.addEventListener('click', (event) => {
   const selected = event.target.closest('[data-filter]');
-  if (!selected) return;
+  if (!selected || selected.getAttribute('aria-pressed') === 'true') return;
 
   filters.querySelectorAll('[data-filter]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button === selected));
@@ -69,7 +70,16 @@ filters.addEventListener('click', (event) => {
   let visible = 0;
   for (const project of projects) {
     project.hidden = selected.dataset.filter !== 'all' && project.dataset.category !== selected.dataset.filter;
-    if (!project.hidden) visible++;
+    if (project.hidden) continue;
+
+    if (!reducedMotion.matches && typeof project.animate === 'function') {
+      project.getAnimations().forEach((animation) => animation.cancel());
+      project.animate(
+        [{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 280, delay: visible * 35, easing: 'cubic-bezier(.2, .65, .3, 1)', fill: 'backwards' },
+      );
+    }
+    visible++;
   }
   projectStatus.textContent = visible === 1 ? '1 réalisation affichée.' : `${visible} réalisations affichées.`;
 });
