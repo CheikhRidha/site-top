@@ -87,7 +87,7 @@ main h2 { font-size: min(3.15rem, 5.5cqi); }
 .hero-lead { max-width: 48ch; margin-top: 1.25rem; color: #d8e8f8; font-size: clamp(1rem, 2vw, 1.2rem); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
 .project-photo { overflow: hidden; border-radius: var(--radius); }
-.project-photo img { width: 100%; object-fit: cover; }
+.project-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 46% center; }
 figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 
 .about-intro { margin-bottom: clamp(1.4rem, 4vw, 2.6rem); }
@@ -197,6 +197,7 @@ address a { overflow-wrap: anywhere; }
   .work-gallery-track:not(.swiper-initialized) .swiper-wrapper { grid-auto-columns: calc((100% - 1.75rem) / 3); }
   .project-layout { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
   .project-photo { position: sticky; top: 6rem; }
+  .project-photo img { aspect-ratio: 4 / 5; }
   .contact-grid { grid-template-columns: 1fr 1.2fr; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
