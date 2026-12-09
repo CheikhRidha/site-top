@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -155,28 +157,30 @@
         </div>
         <div class="work-gallery" data-reveal>
           <h3 id="terrain-title">Sur le terrain</h3>
-          <div class="work-gallery-track" id="terrain-photos" role="region" aria-labelledby="terrain-title" tabindex="0">
-            <figure>
-              <img src="images/realisation/r2.png" width="324" height="172" alt="Équipe travaillant dans une tranchée sur un chantier de raccordement" loading="lazy" decoding="async">
-            </figure>
-            <figure>
-              <img src="images/realisation/r1.png" width="505" height="277" alt="Pylône et abris techniques sur un site de télécommunications" loading="lazy" decoding="async">
-            </figure>
-            <figure>
-              <img src="images/realisation/r3.png" width="513" height="260" alt="Pylône et engins sur un terrain en cours d’aménagement" loading="lazy" decoding="async">
-            </figure>
-            <figure>
-              <img src="images/realisation/r4.png" width="258" height="135" alt="Engins de chantier et technicien sur le terrain" loading="lazy" decoding="async">
-            </figure>
-            <figure>
-              <img src="images/realisation/r5.png" width="513" height="335" alt="Équipe préparant une structure métallique à côté d’un abri technique" loading="lazy" decoding="async">
-            </figure>
-            <figure>
-              <img src="images/realisation/r6.png" width="500" height="284" alt="Grue soulevant une structure préfabriquée" loading="lazy" decoding="async">
-            </figure>
-            <figure>
-              <img src="images/realisation/r7.png" width="251" height="439" alt="Techniciens au pied d’un pylône en cours de montage" loading="lazy" decoding="async">
-            </figure>
+          <div class="work-gallery-track swiper" id="terrain-photos" role="region" aria-labelledby="terrain-title" tabindex="0">
+            <div class="swiper-wrapper">
+              <figure class="swiper-slide">
+                <img src="images/realisation/r2.png" width="324" height="172" alt="Équipe travaillant dans une tranchée sur un chantier de raccordement" loading="lazy" decoding="async">
+              </figure>
+              <figure class="swiper-slide">
+                <img src="images/realisation/r1.png" width="505" height="277" alt="Pylône et abris techniques sur un site de télécommunications" loading="lazy" decoding="async">
+              </figure>
+              <figure class="swiper-slide">
+                <img src="images/realisation/r3.png" width="513" height="260" alt="Pylône et engins sur un terrain en cours d’aménagement" loading="lazy" decoding="async">
+              </figure>
+              <figure class="swiper-slide">
+                <img src="images/realisation/r4.png" width="258" height="135" alt="Engins de chantier et technicien sur le terrain" loading="lazy" decoding="async">
+              </figure>
+              <figure class="swiper-slide">
+                <img src="images/realisation/r5.png" width="513" height="335" alt="Équipe préparant une structure métallique à côté d’un abri technique" loading="lazy" decoding="async">
+              </figure>
+              <figure class="swiper-slide">
+                <img src="images/realisation/r6.png" width="500" height="284" alt="Grue soulevant une structure préfabriquée" loading="lazy" decoding="async">
+              </figure>
+              <figure class="swiper-slide">
+                <img src="images/realisation/r7.png" width="251" height="439" alt="Techniciens au pied d’un pylône en cours de montage" loading="lazy" decoding="async">
+              </figure>
+            </div>
           </div>
         </div>
         <div class="partners" aria-labelledby="partners-title">

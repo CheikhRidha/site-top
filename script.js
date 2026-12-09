@@ -84,24 +84,47 @@ filters.addEventListener('click', (event) => {
   projectStatus.textContent = visible === 1 ? '1 réalisation affichée.' : `${visible} réalisations affichées.`;
 });
 
-// Le défilement natif laisse les photos accessibles au clavier et au toucher.
+// Swiper enchaîne les photos en boucle et laisse le visiteur glisser au doigt.
 const galleryTrack = document.querySelector('#terrain-photos');
-const gallerySlides = galleryTrack.querySelectorAll('figure');
-const canHover = window.matchMedia('(hover: hover)');
 
-window.setInterval(() => {
-  if (reducedMotion.matches || document.hidden || galleryTrack.matches(':focus-within, :active')) return;
-  if (canHover.matches && galleryTrack.matches(':hover')) return;
+if (typeof window.Swiper === 'function') {
+  const gallery = new window.Swiper(galleryTrack, {
+    loop: true,
+    slidesPerView: 1.15,
+    spaceBetween: 14,
+    speed: reducedMotion.matches ? 0 : 900,
+    breakpoints: {
+      608: { slidesPerView: 2 },
+      768: { slidesPerView: 3 },
+    },
+    autoplay: {
+      delay: 2400,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+    a11y: { slideLabelMessage: 'Photo {{index}} sur {{slidesLength}}' },
+  });
 
-  const bounds = galleryTrack.getBoundingClientRect();
-  if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+  function syncGalleryAutoplay() {
+    gallery.params.speed = reducedMotion.matches ? 0 : 900;
+    if (reducedMotion.matches || galleryTrack.matches(':focus-within')) {
+      gallery.autoplay.stop();
+    } else if (!gallery.autoplay.running) {
+      gallery.autoplay.start();
+    }
+  }
 
-  const end = galleryTrack.scrollWidth - galleryTrack.clientWidth;
-  if (end <= 1) return;
-  const step = gallerySlides[1].offsetLeft - gallerySlides[0].offsetLeft;
-  const left = galleryTrack.scrollLeft >= end - 2 ? 0 : Math.min(end, galleryTrack.scrollLeft + step);
-  galleryTrack.scrollTo({ left, behavior: 'smooth' });
-}, 3500);
+  syncGalleryAutoplay();
+  reducedMotion.addEventListener('change', syncGalleryAutoplay);
+  galleryTrack.addEventListener('focusin', syncGalleryAutoplay);
+  galleryTrack.addEventListener('focusout', () => window.requestAnimationFrame(syncGalleryAutoplay));
+  galleryTrack.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    if (event.key === 'ArrowLeft') gallery.slidePrev();
+    else gallery.slideNext();
+  });
+}
 
 // La validation native couvre les champs requis et le format de l’adresse.
 const form = document.querySelector('#contact-form');
