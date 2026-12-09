@@ -154,8 +154,11 @@
           </div>
         </div>
         <div class="work-gallery" data-reveal>
-          <h3>Sur le terrain</h3>
-          <div class="work-gallery-grid">
+          <div class="work-gallery-heading">
+            <h3 id="terrain-title">Sur le terrain</h3>
+            <button class="gallery-toggle" type="button" aria-controls="terrain-photos" hidden>Mettre en pause</button>
+          </div>
+          <div class="work-gallery-track" id="terrain-photos" role="region" aria-labelledby="terrain-title" tabindex="0">
             <figure>
               <img src="images/realisation/r2.png" width="324" height="172" alt="Équipe travaillant dans une tranchée sur un chantier de raccordement" loading="lazy" decoding="async">
             </figure>
