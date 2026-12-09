@@ -138,8 +138,14 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .filters button:hover { border-color: var(--blue); }
 .filters [aria-pressed="true"] { background: var(--blue); color: var(--white); border-color: var(--blue); }
 .project-photo { background: var(--tint); }
-.project-list { display: grid; gap: .85rem; }
-.project-list article { border-bottom: 1px solid var(--line); padding-bottom: .85rem; }
+.project-timeline { --timeline-inset: 1.5rem; position: relative; display: grid; gap: 1.6rem; list-style: none; margin: 0; padding: 0 0 0 var(--timeline-inset); }
+.project-timeline::before { content: ""; position: absolute; inset: .85rem auto .8rem .33rem; width: 2px; background: var(--line); }
+.timeline-year { position: relative; min-width: 0; }
+.timeline-year::before { content: ""; position: absolute; top: .5rem; left: calc(.34rem - var(--timeline-inset)); width: .65rem; height: .65rem; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--white); transform: translateX(-50%); }
+.timeline-year h3 { margin-bottom: .7rem; color: var(--navy); font-size: clamp(1.3rem, 2.4vw, 1.65rem); font-variant-numeric: tabular-nums; }
+.project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; }
+.project-list article { padding: .95rem 1.1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--tint); }
+.project-list h4 { font-size: 1.1rem; }
 .meta { margin-bottom: .3rem; color: var(--blue); font-size: .875rem; font-weight: 800; }
 .work-gallery { margin-top: 2.5rem; }
 .work-gallery h3 { margin-bottom: .9rem; }
@@ -179,7 +185,7 @@ address a { overflow-wrap: anywhere; }
 
 @media (min-width: 38rem) {
   .shell { width: min(100% - 3rem, 75rem); }
-  .cards, .form-row, .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards, .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-gallery-track:not(.swiper-initialized) .swiper-wrapper { grid-auto-columns: calc((100% - .875rem) / 2); }
 }
@@ -187,7 +193,8 @@ address a { overflow-wrap: anywhere; }
   .header { position: sticky; top: 0; z-index: 5; }
   .header nav { width: auto; gap: 1.35rem; }
   .work-gallery-track:not(.swiper-initialized) .swiper-wrapper { grid-auto-columns: calc((100% - 1.75rem) / 3); }
-  .project-layout { grid-template-columns: 1fr 1.4fr; }
+  .project-layout { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+  .project-photo { position: sticky; top: 6rem; }
   .contact-grid { grid-template-columns: 1fr 1.2fr; }
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

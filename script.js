@@ -56,6 +56,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 // Le filtre annonce le nombre de résultats aux lecteurs d’écran.
 const filters = document.querySelector('.filters');
 const projects = document.querySelectorAll('[data-category]');
+const projectYears = document.querySelectorAll('.timeline-year');
 const projectStatus = document.querySelector('#project-status');
 
 function selectProjectFilter(selected) {
@@ -79,6 +80,9 @@ function selectProjectFilter(selected) {
       );
     }
     visible++;
+  }
+  for (const year of projectYears) {
+    year.hidden = !year.querySelector('article:not([hidden])');
   }
   projectStatus.textContent = visible === 1 ? '1 réalisation affichée.' : `${visible} réalisations affichées.`;
 }
