@@ -78,10 +78,11 @@ main h2 { font-size: min(3.15rem, 5.5cqi); }
 .hero-backdrop { z-index: -2; object-fit: cover; object-position: center 42%; }
 .hero::after { content: ""; z-index: -1; background: linear-gradient(90deg, #08172d, rgb(8 23 45 / .92) 30%, rgb(8 23 45 / .74) 62%, rgb(8 23 45 / .24)); }
 .hero h1 { font-size: min(4.85rem, 4.6cqi); letter-spacing: -.05em; }
-.hero h1 span { white-space: nowrap; }
+.hero h1 span { display: inline-block; white-space: nowrap; }
 .hero .hero-primary { min-height: 52px; padding-inline: 1.45rem; background: #dceaff; color: var(--navy); box-shadow: 0 5px 22px rgb(4 12 26 / .35); }
 .hero .hero-primary:hover { background: #b9d7ff; }
 .hero .eyebrow, .contact .eyebrow, .products .eyebrow { color: var(--sky); }
+.hero .eyebrow::before { content: ""; display: inline-block; width: 1.55rem; height: 2px; margin-right: .55rem; vertical-align: middle; background: currentColor; }
 .about-grid, .contact-grid, .project-layout { display: grid; gap: clamp(1.75rem, 4vw, 4rem); align-items: start; }
 .hero-lead { max-width: 48ch; margin-top: 1.25rem; color: #d8e8f8; font-size: clamp(1rem, 2vw, 1.2rem); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
@@ -186,23 +187,46 @@ address a { overflow-wrap: anywhere; }
   :is(.cards, .partners ul) > :nth-child(3n + 2) { --reveal-delay: 70ms; }
   :is(.cards, .partners ul) > :nth-child(3n) { --reveal-delay: 140ms; }
 
-  /* Le visuel s'ouvre au chargement, puis les textes entrent en cascade. */
+  /* Sur le premier ecran, les elements entrent dans leur ordre de lecture. */
+  .hero > .shell { position: relative; z-index: 1; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -20% -15% -20% 32%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 70% 45%, rgb(176 218 255 / .35), transparent 65%);
+    opacity: 0;
+    animation: hero-light 2.6s ease-in-out .25s both;
+  }
   .hero-backdrop { transform-origin: 70% 42%; animation: hero-photo-enter 3.2s var(--ease-out) backwards; }
-  :is(.hero .eyebrow, .hero h1, .hero-lead, .hero .actions) { animation: hero-enter .85s var(--ease-out) backwards; }
-  .hero h1 { animation-delay: 180ms; }
-  .hero-lead { animation-delay: 360ms; }
-  .hero .actions { animation-delay: 540ms; }
+  .hero .eyebrow::before { transform-origin: left; animation: hero-line .6s var(--ease-out) backwards; }
+  :is(.hero .eyebrow, .hero h1 span, .hero-lead, .hero .actions .button) { animation: hero-enter .7s var(--ease-out) backwards; }
+  .hero h1 span:first-child { animation-delay: .14s; }
+  .hero h1 span:last-child { animation-delay: .27s; }
+  .hero-lead { animation-delay: .4s; }
+  .hero .actions .button { animation-delay: .52s; }
+  .hero .actions .button + .button { animation-delay: .62s; }
+  .hero .actions .button:focus-visible { animation: none; }
 
   @keyframes hero-photo-enter {
-    from { transform: scale(1.16); }
-    to { transform: scale(1); }
+    from { transform: scale(1.14) translateX(2%); }
+    to { transform: scale(1) translateX(0); }
   }
-
+  @keyframes hero-light {
+    0% { opacity: 0; transform: translateX(14%); }
+    38% { opacity: .7; }
+    100% { opacity: 0; transform: translateX(-12%); }
+  }
+  @keyframes hero-line {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
   @keyframes hero-enter {
-    from { opacity: 0; transform: translateY(36px); }
+    from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :is(.card, .work-gallery) img, .partners img { transition: transform .4s var(--ease-out); }
   .card { transition-property: opacity, transform, box-shadow, border-color; }
