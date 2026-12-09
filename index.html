@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +6,7 @@
   <meta name="description" content="Top Technology SA fournit, installe et accompagne vos équipements de télécommunications, d’énergie, d’informatique, de bureautique et de climatisation en Mauritanie.">
   <meta name="theme-color" content="#0c2445">
   <title>Top Technology SA | Télécommunications, énergie et informatique en Mauritanie</title>
-  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="icon" href="images/logotop-technology.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="header">
     <div class="shell header-inner">
-      <a class="brand" href="#accueil"><img src="assets/logo.webp" width="52" height="70" alt=""><span>Top Technology <small>SA</small></span></a>
+      <a class="brand" href="#accueil"><img src="images/logotop-technology.png" width="500" height="500" alt=""><span>Top Technology <small>SA</small></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden><span aria-hidden="true"></span>Menu</button>
       <nav id="navigation" aria-label="Navigation principale">
         <a href="#entreprise">L’entreprise</a>
@@ -31,7 +31,8 @@
   <main id="contenu">
     <!-- Présentation et chiffres de la brochure -->
     <section id="accueil" class="hero">
-      <div class="shell hero-grid">
+      <img class="hero-backdrop" src="images/telecommunication/pylone.png" width="1575" height="1050" alt="" fetchpriority="high">
+      <div class="shell">
         <div>
           <p class="eyebrow">Top Technology SA · Mauritanie</p>
           <h1>Télécommunications, énergie et informatique</h1>
@@ -41,10 +42,6 @@
             <a class="button button-outline" href="#contact">Nous contacter</a>
           </div>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/chantier.webp" width="602" height="339" alt="Grue soulevant une structure préfabriquée sur un chantier">
-          <figcaption>Chantier de construction d’infrastructures télécoms</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -72,12 +69,21 @@
           <h2>De la fourniture à la mise en service</h2>
         </header>
         <div class="cards">
-          <article class="card" data-reveal><h3>Télécommunications</h3><p>Fibre optique, multiplexage, transmissions micro-ondes et faisceaux hertziens, liaisons satellites VSAT, antennes et mise en service de pylônes GSM.</p></article>
-          <article class="card" data-reveal><h3>Énergie</h3><p>Fourniture et installation de groupes électrogènes, d’ateliers d’énergie, de batteries, d’équipements de protection et de systèmes d’alimentation solaire.</p></article>
+          <article class="card card-featured" data-reveal>
+            <img src="images/telecommunication/wafe.jpg" width="2000" height="1330" alt="" loading="lazy">
+            <div class="card-body"><h3>Télécommunications</h3><p>Fibre optique, multiplexage, transmissions micro-ondes et faisceaux hertziens, liaisons satellites VSAT, antennes et mise en service de pylônes GSM.</p></div>
+          </article>
+          <article class="card card-featured" data-reveal>
+            <img src="images/energie/energiesolaire.jpg" width="1000" height="600" alt="" loading="lazy">
+            <div class="card-body"><h3>Énergie</h3><p>Fourniture et installation de groupes électrogènes, d’ateliers d’énergie, de batteries, d’équipements de protection et de systèmes d’alimentation solaire.</p></div>
+          </article>
+          <article class="card card-featured" data-reveal>
+            <img src="images/templatePrincipal/climatisationcentrale.jpg" width="1200" height="800" alt="" loading="lazy">
+            <div class="card-body"><h3>Climatisation et froid</h3><p>Fourniture et installation de systèmes de climatisation, dont la climatisation centralisée, ainsi que d’équipements de froid.</p></div>
+          </article>
           <article class="card" data-reveal><h3>Réseaux et informatique</h3><p>Réseaux LAN et WAN, câblage et interconnexion de sites, serveurs, équipements informatiques, sécurité réseau et infrastructures de centres de données.</p></article>
           <article class="card" data-reveal><h3>Internet et téléphonie IP</h3><p>Accès Internet, installation des équipements de connexion, programmation et hébergement de sites web, conseil et déploiement de solutions de fax et de voix sur IP.</p></article>
           <article class="card" data-reveal><h3>Bureautique et électronique</h3><p>Ordinateurs, imprimantes, équipements de bureau, duplicopieurs et solutions d’impression.</p></article>
-          <article class="card" data-reveal><h3>Climatisation et froid</h3><p>Fourniture et installation de systèmes de climatisation, dont la climatisation centralisée, ainsi que d’équipements de froid.</p></article>
         </div>
         <article class="product" data-reveal>
           <div><p class="eyebrow">Logiciel développé par Top Technology SA</p><h3>Ittisal</h3></div>
@@ -103,7 +109,7 @@
         <p class="sr-only" id="project-status" role="status"></p>
         <div class="project-layout">
           <figure class="project-photo" data-reveal>
-            <img src="assets/fibre.webp" width="541" height="398" loading="lazy" alt="Techniciens travaillant sur une baie lors d’un raccordement à la fibre optique">
+            <img src="assets/fibre.webp" width="541" height="399" loading="lazy" alt="Techniciens travaillant sur une baie lors d’un raccordement à la fibre optique">
             <figcaption>Chantier de raccordement à la fibre optique</figcaption>
           </figure>
           <div class="project-list">
@@ -113,6 +119,23 @@
             <article data-category="energie"><p class="meta">2013 · Énergie</p><h3>Nouvel aéroport international de Nouakchott</h3><p>Construction de deux sites d’approvisionnement en énergie solaire.</p></article>
             <article data-category="gsm"><p class="meta">2011 · Infrastructures GSM</p><h3>Mauritel</h3><p>Génie civil et installation de huit pylônes de 60 et 70 mètres pour le réseau GSM national.</p></article>
             <article data-category="climatisation"><p class="meta">2015 · Climatisation</p><h3>Al-Khaima City Center</h3><p>Fourniture et installation d’une climatisation centrale pour les 5ᵉ et 7ᵉ étages.</p></article>
+          </div>
+        </div>
+        <div class="work-gallery" data-reveal>
+          <h3>Sur le terrain</h3>
+          <div class="work-gallery-grid">
+            <figure>
+              <img src="images/realisation/r2.png" width="324" height="172" alt="" loading="lazy">
+              <figcaption>Travaux de raccordement à la fibre optique</figcaption>
+            </figure>
+            <figure>
+              <img src="images/realisation/r6.png" width="500" height="284" alt="" loading="lazy">
+              <figcaption>Levage d’une structure préfabriquée</figcaption>
+            </figure>
+            <figure>
+              <img src="images/realisation/r1.png" width="505" height="277" alt="" loading="lazy">
+              <figcaption>Site de télécommunications</figcaption>
+            </figure>
           </div>
         </div>
         <div class="partners" data-reveal>
