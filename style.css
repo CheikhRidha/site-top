@@ -22,8 +22,8 @@ a { color: inherit; text-underline-offset: .2em; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #1876c8; outline-offset: 4px; }
-h1, h2, h3, p, figure, dl, dd { margin: 0; }
-h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; font-weight: 800; }
+h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.15; font-weight: 800; }
 h1 { font-size: clamp(2.25rem, 5.4vw, 4.85rem); letter-spacing: -.055em; overflow-wrap: break-word; }
 h2 { text-wrap: balance; font-size: clamp(1.9rem, 4vw, 3.15rem); letter-spacing: -.04em; }
 h3 { font-size: 1.2rem; letter-spacing: -.02em; }
@@ -65,7 +65,7 @@ section[id] { scroll-margin-top: 5.5rem; }
 .hero h1 { max-width: 13ch; text-wrap: balance; }
 .hero .button:not(.button-outline) { background: #dceaff; color: var(--navy); }
 .hero .button:not(.button-outline):hover { background: #b9d7ff; }
-.hero .eyebrow, .contact .eyebrow, .product .eyebrow { color: var(--sky); }
+.hero .eyebrow, .contact .eyebrow, .products .eyebrow { color: var(--sky); }
 .about-grid, .contact-grid, .project-layout { display: grid; gap: clamp(1.75rem, 4vw, 4rem); align-items: start; }
 .hero-lead { max-width: 43ch; margin-top: 1.15rem; color: #d8e8f8; font-size: clamp(1rem, 2vw, 1.2rem); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
@@ -81,16 +81,16 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .stats small { font-size: .95rem; }
 
 .cards { display: grid; gap: 1rem; }
-.card { padding: 1.3rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
-.card::before { content: ""; display: block; width: 2rem; height: .25rem; background: var(--blue); border-radius: 1rem; margin-bottom: 1rem; }
-.card-featured { overflow: hidden; padding: 0; }
-.card-featured::before { display: none; }
-.card-featured img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.card img[src$="FiberOpticCable.jpg"] { object-fit: contain; background: var(--white); }
 .card-body { padding: 1.3rem; }
 .card p, .project-list article > p:last-child { margin-top: .6rem; color: var(--muted); line-height: 1.75; }
-.product { display: grid; gap: .8rem 2rem; margin-top: 1rem; padding: clamp(1.3rem, 4vw, 2rem); border-radius: var(--radius); background: var(--navy); color: var(--white); }
-.product h3 { font-size: 2rem; }
-.product > p { color: #d8e8f8; }
+.products { margin-top: 1rem; padding: clamp(1.3rem, 4vw, 2rem); border-radius: var(--radius); background: var(--navy); color: var(--white); }
+.product-grid { display: grid; gap: .85rem; margin-top: 1rem; }
+.product { padding: 1.15rem; border: 1px solid #557392; border-radius: .75rem; background: #152c48; }
+.product h4 { font-size: clamp(1.55rem, 2.8vw, 2rem); }
+.product p { margin-top: .65rem; color: #d8e8f8; }
 
 .filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.35rem; }
 .filters button { padding: .45rem .85rem; min-height: 44px; border: 1px solid var(--line); border-radius: 2rem; color: var(--navy); background: var(--white); font-weight: 800; font-size: .875rem; }
@@ -131,7 +131,7 @@ address a { overflow-wrap: anywhere; }
 @media (min-width: 38rem) {
   .shell { width: min(100% - 3rem, 75rem); }
   .cards, .form-row, .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product { grid-template-columns: 1fr 2fr; align-items: center; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 48rem) {
   .header { position: sticky; top: 0; z-index: 5; }
@@ -171,8 +171,8 @@ address a { overflow-wrap: anywhere; }
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.card-featured, .work-gallery) img, .partners img { transition: transform .35s var(--ease-out); }
-  .card-featured:hover img, .work-gallery figure:hover img { transform: scale(1.055); }
+  :is(.card, .work-gallery) img, .partners img { transition: transform .35s var(--ease-out); }
+  .card:hover img, .work-gallery figure:hover img { transform: scale(1.055); }
   .partners li:hover img { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: reduce) {
