@@ -86,28 +86,11 @@ filters.addEventListener('click', (event) => {
 
 // Le défilement natif laisse les photos accessibles au clavier et au toucher.
 const galleryTrack = document.querySelector('#terrain-photos');
-const galleryToggle = document.querySelector('.gallery-toggle');
 const gallerySlides = galleryTrack.querySelectorAll('figure');
 const canHover = window.matchMedia('(hover: hover)');
-let galleryPaused = reducedMotion.matches;
-
-function updateGalleryButton() {
-  galleryToggle.textContent = galleryPaused ? 'Lancer le défilement' : 'Mettre en pause';
-}
-
-galleryToggle.hidden = false;
-updateGalleryButton();
-galleryToggle.addEventListener('click', () => {
-  galleryPaused = !galleryPaused;
-  updateGalleryButton();
-});
-reducedMotion.addEventListener('change', (event) => {
-  galleryPaused = event.matches;
-  updateGalleryButton();
-});
 
 window.setInterval(() => {
-  if (galleryPaused || document.hidden || galleryTrack.matches(':focus-within, :active')) return;
+  if (reducedMotion.matches || document.hidden || galleryTrack.matches(':focus-within, :active')) return;
   if (canHover.matches && galleryTrack.matches(':hover')) return;
 
   const bounds = galleryTrack.getBoundingClientRect();
@@ -117,7 +100,7 @@ window.setInterval(() => {
   if (end <= 1) return;
   const step = gallerySlides[1].offsetLeft - gallerySlides[0].offsetLeft;
   const left = galleryTrack.scrollLeft >= end - 2 ? 0 : Math.min(end, galleryTrack.scrollLeft + step);
-  galleryTrack.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  galleryTrack.scrollTo({ left, behavior: 'smooth' });
 }, 3500);
 
 // La validation native couvre les champs requis et le format de l’adresse.
