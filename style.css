@@ -90,7 +90,8 @@ main h2 { font-size: min(3.15rem, 5.5cqi); }
 .project-photo img { width: 100%; object-fit: cover; }
 figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 
-.about-grid > div > p:not(.eyebrow) { max-width: 64ch; margin-top: 1rem; color: var(--muted); }
+.about-grid > div > p:not(.eyebrow) { max-width: 53ch; margin-top: 1.2rem; color: var(--muted); }
+.about-grid > div > .about-lead:not(.eyebrow) { max-width: 43ch; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.5; font-weight: 700; color: var(--navy); }
 .stats { display: grid; gap: .65rem; }
 .stats > div { display: flex; flex-direction: column-reverse; padding: .75rem 1rem; background: var(--tint); border-left: 4px solid var(--blue); border-radius: .25rem .65rem .65rem .25rem; }
 .stats dt { color: var(--muted); }
