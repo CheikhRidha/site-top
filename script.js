@@ -144,13 +144,14 @@ document.querySelectorAll('.partner-names img').forEach((logo) => {
 });
 
 // Les deux galeries partagent la navigation au clavier et le réglage de mouvement.
-function mountCarousel(track, { speed, autoplayDelay, loop = true, ...options }) {
+function mountCarousel(track, options) {
+  const speed = 900;
   const carousel = new window.Swiper(track, {
     ...options,
-    loop,
+    loop: true,
     speed: reducedMotion.matches ? 0 : speed,
     autoplay: {
-      delay: autoplayDelay,
+      delay: 2400,
       disableOnInteraction: false,
       pauseOnMouseEnter: true,
     },
@@ -182,8 +183,6 @@ if (typeof window.Swiper === 'function') {
   mountCarousel(document.querySelector('#terrain-photos'), {
     slidesPerView: 1.15,
     spaceBetween: 14,
-    speed: 900,
-    autoplayDelay: 2400,
     breakpoints: {
       608: { slidesPerView: 2 },
       768: { slidesPerView: 3 },
@@ -192,12 +191,8 @@ if (typeof window.Swiper === 'function') {
   });
 
   mountCarousel(document.querySelector('.partner-carousel'), {
-    loop: false,
-    rewind: true,
     slidesPerView: 2,
     spaceBetween: 12,
-    speed: 750,
-    autoplayDelay: 2600,
     breakpoints: {
       560: { slidesPerView: 3 },
       768: { slidesPerView: 5 },
