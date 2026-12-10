@@ -144,10 +144,10 @@ document.querySelectorAll('.partner-names img').forEach((logo) => {
 });
 
 // Les deux galeries partagent la navigation au clavier et le réglage de mouvement.
-function mountCarousel(track, { speed, autoplayDelay, ...options }) {
+function mountCarousel(track, { speed, autoplayDelay, loop = true, ...options }) {
   const carousel = new window.Swiper(track, {
     ...options,
-    loop: true,
+    loop,
     speed: reducedMotion.matches ? 0 : speed,
     autoplay: {
       delay: autoplayDelay,
@@ -158,7 +158,7 @@ function mountCarousel(track, { speed, autoplayDelay, ...options }) {
 
   function syncAutoplay() {
     carousel.params.speed = reducedMotion.matches ? 0 : speed;
-    if (reducedMotion.matches || track.matches(':focus-within')) {
+    if (reducedMotion.matches || carousel.isLocked || track.matches(':focus-within')) {
       carousel.autoplay.stop();
     } else if (!carousel.autoplay.running) {
       carousel.autoplay.start();
@@ -166,11 +166,12 @@ function mountCarousel(track, { speed, autoplayDelay, ...options }) {
   }
 
   syncAutoplay();
+  carousel.on('lock unlock', syncAutoplay);
   reducedMotion.addEventListener('change', syncAutoplay);
   track.addEventListener('focusin', syncAutoplay);
   track.addEventListener('focusout', () => window.requestAnimationFrame(syncAutoplay));
   track.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (carousel.isLocked || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     if (event.key === 'ArrowLeft') carousel.slidePrev();
     else carousel.slideNext();
@@ -191,13 +192,15 @@ if (typeof window.Swiper === 'function') {
   });
 
   mountCarousel(document.querySelector('.partner-carousel'), {
+    loop: false,
+    rewind: true,
     slidesPerView: 2,
     spaceBetween: 12,
     speed: 750,
     autoplayDelay: 2600,
     breakpoints: {
       560: { slidesPerView: 3 },
-      768: { slidesPerView: 4 },
+      768: { slidesPerView: 5 },
     },
     a11y: { slideRole: 'listitem', slideLabelMessage: '' },
   });

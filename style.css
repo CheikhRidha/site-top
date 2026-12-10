@@ -170,14 +170,14 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .partners span { color: var(--muted); font-size: .875rem; line-height: 1.4; font-weight: 700; }
 
 .hero-partners { position: relative; z-index: 1; align-self: end; }
-.partner-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .35rem 2rem; margin-bottom: .65rem; }
+.partner-heading { margin-bottom: .65rem; }
 .hero-partners h2 { color: var(--white); font-size: clamp(1.2rem, 2.2vw, 1.6rem); }
-.partner-project-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 800; text-underline-offset: .25em; }
-.partner-project-link:focus-visible { outline-color: var(--sky); }
 .partner-carousel { min-width: 0; }
 .partner-carousel:focus-visible { outline-color: var(--sky); }
-.partner-carousel.swiper-initialized { cursor: grab; }
-.partner-carousel.swiper-initialized:active { cursor: grabbing; }
+@media (width < 768px) {
+  .partner-carousel.swiper-initialized { cursor: grab; }
+  .partner-carousel.swiper-initialized:active { cursor: grabbing; }
+}
 .partner-names { margin: 0; padding: 0; list-style: none; }
 .partner-names li { display: grid; place-items: center; min-width: 0; min-height: 5.25rem; height: auto; padding: .55rem; border-radius: .7rem; background: var(--white); color: var(--navy); text-align: center; }
 .partner-names img { width: min(100%, 7.5rem); height: 3rem; object-fit: contain; }
@@ -188,8 +188,11 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .partner-carousel:not(.swiper-initialized) .partner-names { display: flex; gap: .75rem; }
 .partner-carousel:not(.swiper-initialized) li { flex: 0 0 calc((100% - .75rem) / 2); scroll-snap-align: start; }
 
-@media (min-width: 48rem) {
-  .partner-carousel:not(.swiper-initialized) li { flex-basis: calc((100% - 2.25rem) / 4); }
+@media (min-width: 560px) {
+  .partner-carousel:not(.swiper-initialized) li { flex-basis: calc((100% - 1.5rem) / 3); }
+}
+@media (min-width: 768px) {
+  .partner-carousel:not(.swiper-initialized) li { flex-basis: calc((100% - 3rem) / 5); }
 }
 
 address { font-style: normal; margin-top: 1.25rem; color: #d8e8f8; }
