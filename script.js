@@ -192,6 +192,7 @@ if (typeof window.Swiper === 'function') {
 
   mountCarousel(document.querySelector('.partner-carousel'), {
     slidesPerView: 2,
+    spaceBetween: 12,
     speed: 750,
     autoplayDelay: 2600,
     breakpoints: {
