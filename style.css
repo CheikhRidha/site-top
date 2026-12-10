@@ -169,11 +169,20 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 .partners img[data-logo-fallback] { padding: .4rem .65rem; }
 .partners span { color: var(--muted); font-size: .875rem; line-height: 1.4; font-weight: 700; }
 
-.partner-intro { margin-top: .75rem; color: var(--muted); }
-.partner-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
-.partner-names li { display: grid; place-content: center; justify-items: center; gap: .65rem; min-height: 7rem; padding: .75rem .55rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--white); color: var(--navy); font: 800 clamp(1rem, 2vw, 1.2rem)/1.35 var(--font-heading); text-align: center; }
-.partner-names img { width: min(100%, 8rem); height: 3.6rem; object-fit: contain; }
-.partner-project-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; color: var(--blue); font-weight: 800; text-underline-offset: .25em; }
+#partenaires { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.partner-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .65rem 2rem; margin-bottom: 1.5rem; }
+.partner-heading .section-heading { margin-bottom: 0; }
+.partner-intro { max-width: 56ch; margin-top: .6rem; color: var(--muted); }
+.partner-project-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 800; text-underline-offset: .25em; }
+.partner-names { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: .6rem; margin: 0; padding: clamp(.6rem, 2vw, 1.2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); list-style: none; }
+.partner-names li { flex: 0 1 calc((100% - .6rem) / 2); display: grid; justify-items: center; align-content: center; gap: .55rem; min-width: 0; min-height: 6.15rem; padding: .6rem .35rem; color: var(--navy); text-align: center; }
+.partner-names img { width: min(100%, 7.5rem); height: 3rem; object-fit: contain; }
+.partner-names span { font-size: .875rem; font-weight: 700; line-height: 1.35; }
+.partner-names li:not(:has(img:not([hidden]))) span { font: 800 clamp(1rem, 2vw, 1.25rem)/1.35 var(--font-heading); }
+
+@media (min-width: 48rem) {
+  .partner-names li { flex: 1 1 0; }
+}
 
 address { font-style: normal; margin-top: 1.25rem; color: #d8e8f8; }
 address dl { margin-top: 1rem; }
