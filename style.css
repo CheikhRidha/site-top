@@ -171,7 +171,8 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 
 .partner-intro { margin-top: .75rem; color: var(--muted); }
 .partner-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
-.partner-names li { display: grid; place-items: center; min-height: 4rem; padding: .75rem .55rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--white); color: var(--navy); font: 800 clamp(1rem, 2vw, 1.2rem)/1.35 var(--font-heading); text-align: center; }
+.partner-names li { display: grid; place-content: center; justify-items: center; gap: .65rem; min-height: 7rem; padding: .75rem .55rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--white); color: var(--navy); font: 800 clamp(1rem, 2vw, 1.2rem)/1.35 var(--font-heading); text-align: center; }
+.partner-names img { width: min(100%, 8rem); height: 3.6rem; object-fit: contain; }
 .partner-project-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; color: var(--blue); font-weight: 800; text-underline-offset: .25em; }
 
 address { font-style: normal; margin-top: 1.25rem; color: #d8e8f8; }

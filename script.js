@@ -127,6 +127,22 @@ document.querySelectorAll('.partners img[data-logo-fallback]').forEach((logo) =>
   else logo.addEventListener('error', useLocalLogo, { once: true });
 });
 
+// Le nom reste lisible si un fournisseur externe ne renvoie pas son logo.
+document.querySelectorAll('.partner-names img').forEach((logo) => {
+  function handleMissingLogo() {
+    const alternate = logo.dataset.alternateSrc;
+    if (alternate) {
+      delete logo.dataset.alternateSrc;
+      logo.src = alternate;
+    } else {
+      logo.hidden = true;
+    }
+  }
+
+  logo.addEventListener('error', handleMissingLogo);
+  if (logo.complete && logo.naturalWidth === 0) handleMissingLogo();
+});
+
 // Swiper enchaîne les photos en boucle et laisse le visiteur glisser au doigt.
 const galleryTrack = document.querySelector('#terrain-photos');
 
