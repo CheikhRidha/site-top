@@ -171,19 +171,25 @@ figcaption { padding: .75rem 1rem; font-size: .875rem; font-weight: 700; }
 
 .hero-partners { position: relative; z-index: 1; align-self: end; }
 .partner-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .35rem 2rem; margin-bottom: .65rem; }
-.partner-heading .section-heading { margin-bottom: 0; }
 .hero-partners h2 { color: var(--white); font-size: clamp(1.2rem, 2.2vw, 1.6rem); }
-.partner-intro { max-width: 56ch; margin-top: .3rem; color: #d8e8f8; font-size: .9375rem; }
 .partner-project-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 800; text-underline-offset: .25em; }
 .partner-project-link:focus-visible { outline-color: var(--sky); }
-.partner-names { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: .6rem; margin: 0; padding: clamp(.6rem, 2vw, 1.2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); list-style: none; }
-.partner-names li { flex: 0 1 calc((100% - .6rem) / 2); display: grid; justify-items: center; align-content: center; gap: .55rem; min-width: 0; min-height: 4.5rem; padding: .35rem; color: var(--navy); text-align: center; }
+.partner-carousel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.partner-carousel:focus-visible { outline-color: var(--sky); }
+.partner-carousel.swiper-initialized { cursor: grab; }
+.partner-carousel.swiper-initialized:active { cursor: grabbing; }
+.partner-names { margin: 0; padding: 0; list-style: none; }
+.partner-names li { display: grid; justify-items: center; align-content: center; gap: .55rem; min-width: 0; min-height: 5.25rem; height: auto; padding: .55rem .35rem; color: var(--navy); text-align: center; }
 .partner-names img { width: min(100%, 7.5rem); height: 3rem; object-fit: contain; }
 .partner-names span { font-size: .875rem; font-weight: 700; line-height: 1.35; }
 .partner-names li:not(:has(img:not([hidden]))) span { font: 800 clamp(1rem, 2vw, 1.25rem)/1.35 var(--font-heading); }
+.partner-carousel:not(.swiper-initialized) { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.partner-carousel:not(.swiper-initialized)::-webkit-scrollbar { display: none; }
+.partner-carousel:not(.swiper-initialized) .partner-names { display: flex; }
+.partner-carousel:not(.swiper-initialized) li { flex: 0 0 50%; scroll-snap-align: start; }
 
 @media (min-width: 48rem) {
-  .partner-names li { flex: 1 1 0; }
+  .partner-carousel:not(.swiper-initialized) li { flex-basis: 25%; }
 }
 
 address { font-style: normal; margin-top: 1.25rem; color: #d8e8f8; }

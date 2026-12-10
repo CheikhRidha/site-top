@@ -143,45 +143,62 @@ document.querySelectorAll('.partner-names img').forEach((logo) => {
   if (logo.complete && logo.naturalWidth === 0) handleMissingLogo();
 });
 
-// Swiper enchaîne les photos en boucle et laisse le visiteur glisser au doigt.
-const galleryTrack = document.querySelector('#terrain-photos');
+// Les deux galeries partagent la navigation au clavier et le réglage de mouvement.
+function mountCarousel(track, { speed, autoplayDelay, ...options }) {
+  const carousel = new window.Swiper(track, {
+    ...options,
+    loop: true,
+    speed: reducedMotion.matches ? 0 : speed,
+    autoplay: {
+      delay: autoplayDelay,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+  });
+
+  function syncAutoplay() {
+    carousel.params.speed = reducedMotion.matches ? 0 : speed;
+    if (reducedMotion.matches || track.matches(':focus-within')) {
+      carousel.autoplay.stop();
+    } else if (!carousel.autoplay.running) {
+      carousel.autoplay.start();
+    }
+  }
+
+  syncAutoplay();
+  reducedMotion.addEventListener('change', syncAutoplay);
+  track.addEventListener('focusin', syncAutoplay);
+  track.addEventListener('focusout', () => window.requestAnimationFrame(syncAutoplay));
+  track.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    if (event.key === 'ArrowLeft') carousel.slidePrev();
+    else carousel.slideNext();
+  });
+}
 
 if (typeof window.Swiper === 'function') {
-  const gallery = new window.Swiper(galleryTrack, {
-    loop: true,
+  mountCarousel(document.querySelector('#terrain-photos'), {
     slidesPerView: 1.15,
     spaceBetween: 14,
-    speed: reducedMotion.matches ? 0 : 900,
+    speed: 900,
+    autoplayDelay: 2400,
     breakpoints: {
       608: { slidesPerView: 2 },
       768: { slidesPerView: 3 },
     },
-    autoplay: {
-      delay: 2400,
-      disableOnInteraction: false,
-      pauseOnMouseEnter: true,
-    },
     a11y: { slideLabelMessage: 'Photo {{index}} sur {{slidesLength}}' },
   });
 
-  function syncGalleryAutoplay() {
-    gallery.params.speed = reducedMotion.matches ? 0 : 900;
-    if (reducedMotion.matches || galleryTrack.matches(':focus-within')) {
-      gallery.autoplay.stop();
-    } else if (!gallery.autoplay.running) {
-      gallery.autoplay.start();
-    }
-  }
-
-  syncGalleryAutoplay();
-  reducedMotion.addEventListener('change', syncGalleryAutoplay);
-  galleryTrack.addEventListener('focusin', syncGalleryAutoplay);
-  galleryTrack.addEventListener('focusout', () => window.requestAnimationFrame(syncGalleryAutoplay));
-  galleryTrack.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    if (event.key === 'ArrowLeft') gallery.slidePrev();
-    else gallery.slideNext();
+  mountCarousel(document.querySelector('.partner-carousel'), {
+    slidesPerView: 2,
+    speed: 750,
+    autoplayDelay: 2600,
+    breakpoints: {
+      560: { slidesPerView: 3 },
+      768: { slidesPerView: 4 },
+    },
+    a11y: { slideRole: 'listitem', slideLabelMessage: '' },
   });
 }
 
